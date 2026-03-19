@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Valentine for Kirti</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      text-align: center;
+    }
+    h1 {
+      font-size: 40px;
+      font-weight: bold;
+      color: #fff;
+      text-shadow: 2px 2px 10px rgba(255, 0, 100, 0.7);
+      animation: glow 2s infinite alternate;
+    }
+    @keyframes glow {
+      from { text-shadow: 0 0 10px #ff99cc; }
+      to { text-shadow: 0 0 25px #ff3366; }
+    }
+    .highlight {
+      font-size: 22px;
+      font-weight: bold;
+      color: #ffe6f0;
+      background: rgba(255, 77, 109, 0.3);
+      padding: 15px;
+      border-radius: 15px;
+      display: inline-block;
+      margin: 20px 0;
+    }
+    .btn {
+      display: inline-block;
+      margin: 15px;
+      padding: 15px 40px;
+      border-radius: 50px;
+      font-size: 20px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .btn::before {
+      content: "";
+      position: absolute;
+      top: 0; left: -100%;
+      width: 100%; height: 100%;
+      background: rgba(255,255,255,0.3);
+      transition: all 0.3s ease;
+    }
+    .btn:hover::before {
+      left: 0;
+    }
+    .yes {
+      background: linear-gradient(45deg, #ff4d6d, #ff99cc);
+      color: white;
+      border: none;
+      box-shadow: 0 0 20px rgba(255, 77, 109, 0.7);
+    }
+    .no {
+      background: white;
+      color: #ff4d6d;
+      border: 2px solid #ff4d6d;
+      box-shadow: 0 0 15px rgba(255, 77, 109, 0.5);
+    }
+  </style>
+</head>
+<body>
+  <div id="window">
+    <h1>I love you Kirti 💖</h1>
+    <p class="highlight">Pata nahi kab se lekin haan… aur main tumse aaj ye confront kar raha hoon. I hope tum haan kahogi kyunki relationship one sided nahi hota.</p>
+    <button class="btn yes" onclick="yesFirst()">Yes</button>
+    <button class="btn no" onclick="noFirst()">No (Ye ladka pagal hai)</button>
+  </div>
+
+  <script>
+    function yesFirst() {
+      document.getElementById("window").innerHTML = `
+        <h2 style="color:#fff;">Thank you Kirti, you made my life 💕</h2>
+        <button class="btn yes" onclick="yesSecond()">Yes</button>
+      `;
+    }
+
+    function yesSecond() {
+      document.getElementById("window").innerHTML = `
+        <h1 style="color:red; font-size:60px;">APRIL FOOL 🎉</h1>
+        <button class="btn yes" onclick="surpriseYes()">Click to see surprise</button>
+      `;
+    }
+
+    function surpriseYes() {
+      document.getElementById("window").innerHTML = `
+        <h2 style="color:#fff; font-size:30px;">It is not April Fool 😍</h2>
+        <p style="color:#fff;">It was my true feelings. Love you Kirti 💖</p>
+      `;
+    }
+
+    function noFirst() {
+      document.getElementById("window").innerHTML = `
+        <h2 style="color:#fff;">Kirti, ham dono ek dusre ko kitne time se jaante hain yaar… please haan kar do madam 🙏</h2>
+        <button class="btn yes" onclick="noSecond()">Yes</button>
+      `;
+    }
+
+    function noSecond() {
+      document.getElementById("window").innerHTML = `
+        <h1 style="color:red; font-size:60px;">APRIL FOOL 🎉</h1>
+        <button class="btn yes" onclick="surpriseNo()">Click to see surprise</button>
+      `;
+    }
+
+    function surpriseNo() {
+      document.getElementById("window").innerHTML = `
+        <h2 style="color:#fff; font-size:30px;">It is my true feelings 😍</h2>
+        <p style="color:#fff;">Love you Kirti 💖</p>
+      `;
+    }
+  </script>
+</body>
+</html>
